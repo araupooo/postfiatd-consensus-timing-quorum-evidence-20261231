@@ -1,0 +1,36 @@
+case quorum80-n1 PASS ceil(80% of 1)=1
+case quorum80-n4 PASS ceil(80% of 4)=4
+case quorum80-n5 PASS ceil(80% of 5)=4
+case quorum80-n10 PASS ceil(80% of 10)=8
+case quorum80-n35 PASS ceil(80% of 35)=28
+case quorum80-n100 PASS ceil(80% of 100)=80
+case quorum67-n3 PASS ceil(67% of 3)=3
+case quorum67-n10 PASS ceil(67% of 10)=7
+case quorum67-n100 PASS ceil(67% of 100)=67
+case intersection-80-of-100 PASS two 80-quorums of 100 intersect in at least 60
+case intersection-67-of-100 PASS two 67-quorums of 100 intersect in at least 34
+case intersection-majority PASS two 6-of-10 majorities intersect in at least 2
+case intersection-empty-possible PASS two 5-of-10 sets may be disjoint
+case quorum-monotonic PASS quorum size non-decreasing in set size
+case fault-tolerance-80 PASS 80%% quorum of 100 tolerates 20 absent
+case close-round-down PASS 10.4s rounds to 10s at 1s granularity
+case close-round-half-up PASS 10.5s rounds to 11s (half up, model)
+case close-round-up PASS 10.6s rounds to 11s
+case close-round-exact PASS exact second unchanged
+case close-round-coarse PASS 17s rounds to 20s at 10s granularity (model)
+case timing-window PASS consensus window 1950..15000ms spans 13050ms
+case timing-min-close-vs-consensus PASS min close 2000ms exceeds min consensus 1950ms by 50ms
+case timing-ratio PASS max/min consensus time ratio = 100/13
+case avalanche-cutoffs-increasing PASS cutoffs 50<65<70<95 strictly increasing
+case latency-p50 PASS nearest-rank p50 of sample = 150ms
+case latency-p90 PASS nearest-rank p90 of sample = 260ms
+case latency-p100 PASS p100 = max sample 300ms
+case latency-order-independent PASS percentile independent of sample order
+case skew-within PASS 400ms skew within 500ms tolerance
+case skew-boundary PASS 500ms skew at tolerance boundary accepted
+case skew-beyond PASS 501ms skew beyond tolerance rejected
+case rounds-per-hour-min PASS at 2s min close, at most 1800 closes/hour (bound)
+case rounds-per-hour-max-time PASS at 15s max consensus, 240 rounds/hour floor
+cases=33 passed=33 failed=0
+results_sha256=4340f5ed78dee04674b5412332dfbd947f1d923b50868f62f477dcaa4b62c750
+HARNESS OK
